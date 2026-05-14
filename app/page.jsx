@@ -187,9 +187,9 @@ function SignalSection({ scale }) {
   );
 }
 
-function AirspaceSection({ scale }) {
+function AirspaceSection({ scale, isActive }) {
   return (
-    <section className="screen screen-airspace" id="airspace">
+    <section className={isActive ? "screen screen-airspace is-active" : "screen screen-airspace"} id="airspace">
       <Stage scale={scale}>
         <div className="streak streak-s2-a" />
         <div className="streak streak-s2-b red" />
@@ -201,15 +201,21 @@ function AirspaceSection({ scale }) {
 
         <div className="pin media-panel map-panel" style={{ left: 120, top: 238, width: 1200, height: 570 }}>
           <img src="/images/airspace-map.png" alt="暗黑航拍低空练习场地图" />
+          <svg className="airspace-boundary" width="1200" height="570" viewBox="0 0 1200 570" aria-hidden="true">
+            <path d="M98 330 L218 92 L438 82 L676 52 L1016 30 L1128 132 L1002 456 L230 526 Z" />
+          </svg>
+          <div className="map-scan-line" />
           <div className="osd-frame">
             <span className="top-left">OSD: MUMU_FIELD_03  LAT 31.22  LONG 121.48</span>
             <span className="bottom-left">HOME 000m  ·  SAT 18  ·  HDOP 0.7  ·  VTX 25MW</span>
           </div>
-          <div className="hotspot" style={{ left: 260, top: 92, width: 178 }}>
+          <i className="map-lock map-lock-a" />
+          <i className="map-lock map-lock-b" />
+          <div className="hotspot hotspot-a" style={{ left: 260, top: 92, width: 178 }}>
             <strong>TAKEOFF PAD</strong>
             <span>wind 2.4m/s  NE</span>
           </div>
-          <div className="hotspot" style={{ left: 822, top: 304, width: 190 }}>
+          <div className="hotspot hotspot-b" style={{ left: 822, top: 304, width: 190 }}>
             <strong className="accent">SPLIT-S CORRIDOR</strong>
             <span>alt cap 35m</span>
           </div>
@@ -219,9 +225,9 @@ function AirspaceSection({ scale }) {
   );
 }
 
-function RaceSection({ scale }) {
+function RaceSection({ scale, isActive }) {
   return (
-    <section className="screen screen-race" id="race">
+    <section className={isActive ? "screen screen-race is-active" : "screen screen-race"} id="race">
       <Stage scale={scale}>
         <div className="streak streak-s3-a red" />
         <div className="streak streak-s3-b" />
@@ -233,6 +239,9 @@ function RaceSection({ scale }) {
 
         <div className="pin media-panel race-panel" style={{ left: 120, top: 224, width: 1200, height: 465 }}>
           <img src="/images/race-bullet-time.png" alt="FPV 子弹时间竞速穿越画面" />
+          <div className="race-speed-sweep race-speed-cyan" />
+          <div className="race-speed-sweep race-speed-red" />
+          <i className="race-reticle" />
           <div className="hud-chip race-chip" style={{ left: 770, top: 312, width: 218 }}>
             <strong>LAP DELTA  -00.42</strong>
             <span>throttle spike at gate 02</span>
@@ -240,6 +249,7 @@ function RaceSection({ scale }) {
         </div>
 
         <div className="pin race-timeline" style={{ left: 180, top: 735, width: 1080, height: 96 }}>
+          <span className="timeline-cursor" />
           {timeline.map(([time, label, color]) => (
             <div className="timeline-item" key={label}>
               <span>{time}</span>
@@ -253,9 +263,9 @@ function RaceSection({ scale }) {
   );
 }
 
-function WorkshopSection({ scale }) {
+function WorkshopSection({ scale, isActive }) {
   return (
-    <section className="screen screen-workshop" id="workshop">
+    <section className={isActive ? "screen screen-workshop is-active" : "screen screen-workshop"} id="workshop">
       <Stage scale={scale}>
         <div className="streak streak-s4-a" />
         <div className="streak streak-s4-b red" />
@@ -267,7 +277,13 @@ function WorkshopSection({ scale }) {
 
         <div className="pin exploded-drone" style={{ left: 230, top: 228, width: 780, height: 500 }}>
           <img src="/images/workshop-exploded.png" alt="穿越机爆炸结构图" />
+          <span className="part-reticle" />
         </div>
+        <svg className="pin workshop-traces" style={{ left: 500, top: 260 }} width="620" height="285" viewBox="0 0 620 285" aria-hidden="true">
+          <path className="trace trace-a" d="M48 188 C138 150 220 128 318 96 S468 52 592 42" />
+          <path className="trace trace-b" d="M6 112 C116 124 218 118 316 142 S478 174 592 124" />
+          <path className="trace trace-c" d="M96 242 C186 232 252 206 330 190 S488 174 592 212" />
+        </svg>
 
         <div className="pin note-card" style={{ left: 1030, top: 210, width: 300 }}>
           <strong>T-MOTOR F60 PRO V</strong>
@@ -382,9 +398,9 @@ export default function Home() {
       <SectionNav active={active} />
       <main>
         <SignalSection scale={scale} />
-        <AirspaceSection scale={scale} />
-        <RaceSection scale={scale} />
-        <WorkshopSection scale={scale} />
+        <AirspaceSection scale={scale} isActive={active === "airspace"} />
+        <RaceSection scale={scale} isActive={active === "race"} />
+        <WorkshopSection scale={scale} isActive={active === "workshop"} />
         <MembersSection scale={scale} />
         <JoinSection scale={scale} />
       </main>

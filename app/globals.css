@@ -602,6 +602,17 @@ main {
   object-fit: cover;
 }
 
+.screen-airspace .map-panel img {
+  transform: scale(1.026);
+  filter: brightness(0.88) contrast(1.04);
+  transition: transform 1400ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 1400ms ease;
+}
+
+.screen-airspace.is-active .map-panel img {
+  transform: scale(1);
+  filter: brightness(1) contrast(1.08);
+}
+
 .map-panel::before,
 .race-panel::before {
   content: "";
@@ -612,22 +623,83 @@ main {
   background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.4) 100%);
 }
 
-.osd-frame {
+.airspace-boundary {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.airspace-boundary path {
+  fill: rgba(0, 255, 170, 0.035);
+  stroke: rgba(0, 255, 170, 0.82);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 170, 0.34));
+  opacity: 0;
+  stroke-dasharray: 2900;
+  stroke-dashoffset: 2900;
+}
+
+.screen-airspace.is-active .airspace-boundary path {
+  animation: airspace-draw 1450ms cubic-bezier(0.2, 0.8, 0.2, 1) 260ms forwards;
+}
+
+.map-scan-line {
   position: absolute;
   z-index: 2;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 255, 170, 0.16) 50%, transparent 100%);
+  transform: translateY(-100%);
+}
+
+.screen-airspace.is-active .map-scan-line {
+  animation: map-scan 3600ms linear 650ms infinite;
+}
+
+.osd-frame {
+  position: absolute;
+  z-index: 3;
   left: 24px;
   top: 24px;
   width: 1152px;
   height: 522px;
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0);
   color: var(--osd);
   font-family: var(--font-mono);
   font-size: 12px;
+  opacity: 0;
+  transition: border-color 600ms ease, opacity 600ms ease;
+}
+
+.screen-airspace.is-active .osd-frame {
+  border-color: rgba(255, 255, 255, 0.16);
+  opacity: 1;
+  transition-delay: 750ms;
 }
 
 .osd-frame span {
   position: absolute;
   left: 18px;
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.screen-airspace.is-active .osd-frame span {
+  animation: osd-text-in 520ms ease forwards;
+}
+
+.screen-airspace.is-active .osd-frame .bottom-left {
+  animation-delay: 980ms;
+}
+
+.screen-airspace.is-active .osd-frame .top-left {
+  animation-delay: 860ms;
 }
 
 .osd-frame .top-left {
@@ -638,10 +710,48 @@ main {
   bottom: 20px;
 }
 
+.map-lock {
+  position: absolute;
+  z-index: 4;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 16px rgba(0, 255, 170, 0.62);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.map-lock::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border: 1px solid rgba(0, 255, 170, 0.46);
+  border-radius: 50%;
+}
+
+.map-lock-a {
+  left: 338px;
+  top: 124px;
+}
+
+.map-lock-b {
+  left: 906px;
+  top: 336px;
+}
+
+.screen-airspace.is-active .map-lock {
+  animation: map-lock-pulse 1700ms ease-out 900ms infinite;
+}
+
+.screen-airspace.is-active .map-lock-b {
+  animation-delay: 1250ms;
+}
+
 .hotspot,
 .hud-chip {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -650,6 +760,23 @@ main {
   background: rgba(10, 10, 10, 0.8);
   padding: 10px;
   font-family: var(--font-mono);
+}
+
+.screen-airspace .hotspot {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.screen-airspace.is-active .hotspot {
+  animation: hotspot-lock 620ms ease forwards;
+}
+
+.screen-airspace.is-active .hotspot-a {
+  animation-delay: 1120ms;
+}
+
+.screen-airspace.is-active .hotspot-b {
+  animation-delay: 1480ms;
 }
 
 .hotspot strong,
@@ -671,10 +798,112 @@ main {
   font-size: 13px;
 }
 
+.screen-race .race-panel img {
+  transform-origin: 52% 58%;
+}
+
+.screen-race.is-active .race-panel img {
+  animation: race-calibrate 1050ms cubic-bezier(0.18, 0.82, 0.18, 1) both;
+}
+
+.race-speed-sweep {
+  position: absolute;
+  z-index: 2;
+  left: -240px;
+  width: 280px;
+  height: 620px;
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(18px);
+  transform: rotate(62deg);
+}
+
+.race-speed-cyan {
+  top: -112px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 170, 0.35), transparent);
+}
+
+.race-speed-red {
+  top: -64px;
+  background: linear-gradient(90deg, transparent, rgba(255, 51, 0, 0.28), transparent);
+}
+
+.screen-race.is-active .race-speed-cyan {
+  animation: race-sweep 1500ms ease-out 220ms both;
+}
+
+.screen-race.is-active .race-speed-red {
+  animation: race-sweep 1300ms ease-out 520ms both;
+}
+
+.race-reticle {
+  position: absolute;
+  z-index: 4;
+  left: 835px;
+  top: 278px;
+  width: 72px;
+  height: 72px;
+  border: 1px solid rgba(0, 255, 170, 0.46);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.race-reticle::before,
+.race-reticle::after {
+  content: "";
+  position: absolute;
+  background: rgba(0, 255, 170, 0.5);
+}
+
+.race-reticle::before {
+  left: 50%;
+  top: -12px;
+  width: 1px;
+  height: 96px;
+}
+
+.race-reticle::after {
+  left: -12px;
+  top: 50%;
+  width: 96px;
+  height: 1px;
+}
+
+.screen-race.is-active .race-reticle {
+  animation: reticle-lock 850ms ease-out 780ms forwards;
+}
+
+.screen-race .race-chip {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.screen-race.is-active .race-chip {
+  animation: hud-chip-lock 560ms ease 900ms forwards;
+}
+
 .race-timeline {
   display: flex;
   align-items: center;
   gap: 18px;
+}
+
+.timeline-cursor {
+  position: absolute;
+  left: 0;
+  top: 34px;
+  width: 9px;
+  height: 42px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 16px rgba(0, 255, 170, 0.55);
+  opacity: 0;
+  transform: translateX(0);
+}
+
+.screen-race.is-active .timeline-cursor {
+  animation: timeline-cursor 2600ms cubic-bezier(0.2, 0.8, 0.2, 1) 700ms forwards;
 }
 
 .timeline-item {
@@ -694,6 +923,28 @@ main {
   display: block;
   height: 4px;
   border-radius: 4px;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.screen-race.is-active .timeline-item i {
+  animation: timeline-grow 620ms ease forwards;
+}
+
+.screen-race.is-active .timeline-item:nth-of-type(1) i {
+  animation-delay: 700ms;
+}
+
+.screen-race.is-active .timeline-item:nth-of-type(2) i {
+  animation-delay: 960ms;
+}
+
+.screen-race.is-active .timeline-item:nth-of-type(3) i {
+  animation-delay: 1220ms;
+}
+
+.screen-race.is-active .timeline-item:nth-of-type(4) i {
+  animation-delay: 1480ms;
 }
 
 .timeline-item i.accent {
@@ -753,6 +1004,89 @@ main {
   height: 100%;
   object-fit: cover;
   mask-image: radial-gradient(ellipse at center, #000 56%, transparent 78%);
+  transform: scale(0.985);
+  filter: brightness(0.84);
+}
+
+.screen-workshop.is-active .exploded-drone img {
+  animation: drone-reveal 1500ms ease-out 160ms forwards, drone-float 5.2s ease-in-out 1800ms infinite;
+}
+
+.part-reticle {
+  position: absolute;
+  z-index: 3;
+  left: 490px;
+  top: 188px;
+  width: 88px;
+  height: 88px;
+  border: 1px solid rgba(0, 255, 170, 0.5);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.part-reticle::before,
+.part-reticle::after {
+  content: "";
+  position: absolute;
+  background: rgba(0, 255, 170, 0.46);
+}
+
+.part-reticle::before {
+  left: 50%;
+  top: -14px;
+  width: 1px;
+  height: 116px;
+}
+
+.part-reticle::after {
+  left: -14px;
+  top: 50%;
+  width: 116px;
+  height: 1px;
+}
+
+.screen-workshop.is-active .part-reticle {
+  animation: part-lock 1800ms ease-out 760ms forwards;
+}
+
+.workshop-traces {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.workshop-traces path {
+  fill: none;
+  stroke: rgba(0, 255, 170, 0.58);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px rgba(0, 255, 170, 0.35));
+  stroke-dasharray: 760;
+  stroke-dashoffset: 760;
+}
+
+.workshop-traces .trace-b {
+  stroke: rgba(255, 255, 255, 0.24);
+}
+
+.workshop-traces .trace-c {
+  stroke: rgba(255, 51, 0, 0.34);
+}
+
+.screen-workshop.is-active .workshop-traces path {
+  animation: trace-draw 1100ms ease-out forwards;
+}
+
+.screen-workshop.is-active .workshop-traces .trace-a {
+  animation-delay: 720ms;
+}
+
+.screen-workshop.is-active .workshop-traces .trace-b {
+  animation-delay: 920ms;
+}
+
+.screen-workshop.is-active .workshop-traces .trace-c {
+  animation-delay: 1120ms;
 }
 
 .note-card {
@@ -761,6 +1095,19 @@ main {
   gap: 14px;
   padding: 22px;
   background: rgba(17, 17, 17, 0.87);
+}
+
+.screen-workshop .note-card {
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+.screen-workshop.is-active .note-card {
+  animation: note-card-lock 650ms ease 1180ms forwards;
+}
+
+.screen-workshop.is-active .note-card strong {
+  animation: note-emphasis 1800ms ease 1600ms both;
 }
 
 .note-card strong {
@@ -798,6 +1145,17 @@ main {
 .tune-link:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.screen-workshop.is-active .tune-link::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  margin-left: 8px;
+  vertical-align: -2px;
+  background: rgba(0, 255, 170, 0.7);
+  animation: terminal-cursor 1.1s steps(1, end) infinite;
 }
 
 .pilot-card {
@@ -1147,6 +1505,243 @@ main {
   50% {
     opacity: 1;
     transform: scale(1.12);
+  }
+}
+
+@keyframes airspace-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 2900;
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes map-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+
+  12%,
+  72% {
+    opacity: 0.42;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes osd-text-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes map-lock-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  22%,
+  58% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes hotspot-lock {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes race-calibrate {
+  0% {
+    transform: translateX(-18px) scale(1.035);
+    filter: brightness(0.84) contrast(1.1);
+  }
+
+  42% {
+    transform: translateX(9px) scale(1.018);
+    filter: brightness(1.08) contrast(1.12);
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+    filter: brightness(1) contrast(1.04);
+  }
+}
+
+@keyframes race-sweep {
+  0% {
+    opacity: 0;
+    transform: translateX(0) rotate(62deg);
+  }
+
+  18%,
+  66% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(1540px) rotate(62deg);
+  }
+}
+
+@keyframes reticle-lock {
+  0% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+
+  48% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+
+  100% {
+    opacity: 0.62;
+    transform: scale(1);
+  }
+}
+
+@keyframes hud-chip-lock {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes timeline-grow {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes timeline-cursor {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  86% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(1070px);
+  }
+}
+
+@keyframes drone-reveal {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.985);
+    filter: brightness(0.72) blur(3px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1) blur(0);
+  }
+}
+
+@keyframes drone-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-3px) scale(1.003);
+  }
+}
+
+@keyframes part-lock {
+  0% {
+    opacity: 0;
+    transform: scale(1.34) rotate(0deg);
+  }
+
+  35% {
+    opacity: 0.9;
+    transform: scale(0.92) rotate(90deg);
+  }
+
+  100% {
+    opacity: 0.58;
+    transform: scale(1) rotate(180deg);
+  }
+}
+
+@keyframes trace-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 760;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes note-card-lock {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes note-emphasis {
+  0%,
+  100% {
+    text-shadow: none;
+  }
+
+  42% {
+    text-shadow: 0 0 14px rgba(0, 255, 170, 0.42);
+  }
+}
+
+@keyframes terminal-cursor {
+  0%,
+  48% {
+    opacity: 1;
+  }
+
+  49%,
+  100% {
+    opacity: 0;
   }
 }
 
