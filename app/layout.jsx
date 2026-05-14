@@ -1,8 +1,8 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "木木FPV俱乐部",
-  description: "Tech-Zen FPV club landing page for 木木FPV俱乐部",
+  title: "MUMU FPV俱乐部",
+  description: "Tech-Zen FPV club landing page for MUMU FPV俱乐部",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

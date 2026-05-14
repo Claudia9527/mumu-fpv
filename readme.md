@@ -1,4 +1,4 @@
-# 木木FPV俱乐部品牌落地页
+# MUMU FPV俱乐部品牌落地页
 
 基于 `/Users/zhuanz/workspace/other/mumu/mumu2.pen` 的 6 个顶层画板实现的 Next.js 品牌落地页。页面主题为 Tech-Zen FPV 俱乐部视觉：深黑背景、荧光青信号、高对比 OSD/HUD 信息和克制的扫描动效。
 

@@ -33,7 +33,7 @@ const pilots = [
     osd: "RSSI 91  LAP 00:42",
     name: "L酱",
     joined: "JOINED / 8 MONTHS",
-    note: "在木木飞场完成了人生第一条完整赛道。"
+    note: "在 MUMU 飞场完成了人生第一条完整赛道。"
   },
   {
     className: "pilot-zhang",
@@ -49,7 +49,7 @@ const pilots = [
     osd: "MODE ACRO  REC ON",
     name: "小野",
     joined: "JOINED / 1.5 YEARS",
-    note: "花飞动作包练了三个月，感谢木木的指导。"
+    note: "花飞动作包练了三个月，感谢 MUMU 的指导。"
   }
 ];
 
@@ -143,8 +143,8 @@ function SignalSection({ scale }) {
         </div>
 
         <div className="pin brand-intro" style={{ left: 270, top: 96, width: 900 }}>
-          <img className="brand-logo breath" src="/logo.png" alt="木木FPV俱乐部标识" />
-          <h1>木木FPV俱乐部</h1>
+          <img className="brand-logo breath" src="/logo.png" alt="MUMU FPV俱乐部标识" />
+          <h1>MUMU FPV俱乐部</h1>
           <p>在同一个频率里起飞：穿越机训练、竞速航拍、维修调参和城市空域探索。</p>
           <div className="hero-actions">
             <a className="btn primary" href="#join">进入频率</a>
@@ -362,7 +362,7 @@ function JoinSection({ scale }) {
         <div className="join-glow" />
         <div className="pin calibration-copy" style={{ left: 420, top: 145, width: 600 }}>
           <Kicker>FREQUENCY CALIBRATION / 06</Kicker>
-          <h2>对准木木的频率</h2>
+          <h2>对准 MUMU 的频率</h2>
         </div>
 
         <svg className="pin signal-wave" style={{ left: 310, top: 255 }} width="820" height="150" viewBox="0 0 820 150" role="img" aria-label="荧光青信号波形">
