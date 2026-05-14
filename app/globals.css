@@ -1120,9 +1120,10 @@ main {
 .note-card p {
   margin: 0;
   color: var(--text-main);
-  font-family: var(--font-note);
-  font-size: 25px;
-  line-height: 1.35;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.75;
+  letter-spacing: 0;
 }
 
 .note-card span {
