@@ -53,6 +53,9 @@ const pilots = [
   }
 ];
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const assetPath = (path) => `${basePath}${path}`;
+
 function useStageScale() {
   const [scale, setScale] = useState(1);
 
@@ -143,7 +146,7 @@ function SignalSection({ scale }) {
         </div>
 
         <div className="pin brand-intro" style={{ left: 270, top: 96, width: 900 }}>
-          <img className="brand-logo breath" src="/logo.png" alt="MUMU FPV俱乐部标识" />
+          <img className="brand-logo breath" src={assetPath("/logo.png")} alt="MUMU FPV俱乐部标识" />
           <h1>MUMU FPV俱乐部</h1>
           <p>在同一个频率里起飞：穿越机训练、竞速航拍、维修调参和城市空域探索。</p>
           <div className="hero-actions">
@@ -200,7 +203,7 @@ function AirspaceSection({ scale, isActive }) {
         </div>
 
         <div className="pin media-panel map-panel" style={{ left: 120, top: 238, width: 1200, height: 570 }}>
-          <img src="/images/airspace-map.png" alt="暗黑航拍低空练习场地图" />
+          <img src={assetPath("/images/airspace-map.png")} alt="暗黑航拍低空练习场地图" />
           <svg className="airspace-boundary" width="1200" height="570" viewBox="0 0 1200 570" aria-hidden="true">
             <path d="M98 330 L218 92 L438 82 L676 52 L1016 30 L1128 132 L1002 456 L230 526 Z" />
           </svg>
@@ -238,7 +241,7 @@ function RaceSection({ scale, isActive }) {
         </div>
 
         <div className="pin media-panel race-panel" style={{ left: 120, top: 224, width: 1200, height: 465 }}>
-          <img src="/images/race-bullet-time.png" alt="FPV 子弹时间竞速穿越画面" />
+          <img src={assetPath("/images/race-bullet-time.png")} alt="FPV 子弹时间竞速穿越画面" />
           <div className="race-speed-sweep race-speed-cyan" />
           <div className="race-speed-sweep race-speed-red" />
           <i className="race-reticle" />
@@ -276,7 +279,7 @@ function WorkshopSection({ scale, isActive }) {
         </div>
 
         <div className="pin exploded-drone" style={{ left: 230, top: 228, width: 780, height: 500 }}>
-          <img src="/images/workshop-exploded.png" alt="穿越机爆炸结构图" />
+          <img src={assetPath("/images/workshop-exploded.png")} alt="穿越机爆炸结构图" />
           <span className="part-reticle" />
         </div>
         <svg className="pin workshop-traces" style={{ left: 500, top: 260 }} width="620" height="285" viewBox="0 0 620 285" aria-hidden="true">
@@ -313,7 +316,7 @@ function MembersSection({ scale }) {
         {pilots.map((pilot) => (
           <article className={`pilot-card ${pilot.className}`} key={pilot.name}>
             <div className="pilot-photo">
-              <img src={pilot.image} alt={`${pilot.name} 的 FPV 黑白肖像`} />
+              <img src={assetPath(pilot.image)} alt={`${pilot.name} 的 FPV 黑白肖像`} />
               <span>{pilot.osd}</span>
             </div>
             <div className="pilot-info">
@@ -381,7 +384,7 @@ function JoinSection({ scale }) {
         </div>
 
         <div className="pin footer-lockup" style={{ left: 585, top: 811 }}>
-          <img src="/logo.png" alt="" />
+          <img src={assetPath("/logo.png")} alt="" />
           <span>© 2026 MUMU FPV CLUB</span>
         </div>
       </Stage>
