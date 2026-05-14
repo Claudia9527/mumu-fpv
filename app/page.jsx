@@ -142,39 +142,44 @@ function SignalSection({ scale }) {
           <span>RSSI 99  ·  LINK ARMED  ·  CH 05</span>
         </div>
 
-        <div className="pin brand-intro" style={{ left: 270, top: 92, width: 900 }}>
-          <Kicker>01 / SIGNAL SEARCH</Kicker>
+        <div className="pin brand-intro" style={{ left: 270, top: 96, width: 900 }}>
           <img className="brand-logo breath" src="/logo.png" alt="木木FPV俱乐部标识" />
           <h1>木木FPV俱乐部</h1>
           <p>在同一个频率里起飞：穿越机训练、竞速航拍、维修调参和城市空域探索。</p>
           <div className="hero-actions">
-            <a className="btn primary" href="#join">加入频率</a>
-            <a className="btn secondary" href="#airspace">查看飞行日程</a>
+            <a className="btn primary" href="#join">进入频率</a>
+            <a className="btn secondary" href="#airspace">等待信号</a>
           </div>
         </div>
 
-        <div className="pin console" style={{ left: 210, top: 508, width: 1020, height: 300 }}>
-          <div className="console-header">
-            <span>SIGNAL SEARCH / CLUB TELEMETRY</span>
-            <span>LOCK 00:03:28</span>
+        <div className="pin receiver-console" style={{ left: 210, top: 526, width: 1020, height: 270 }}>
+          <div className="receiver-header">
+            <span>FPV RECEIVER / SIGNAL LOCK</span>
+            <span>RSSI 91 · LINK ARMED</span>
           </div>
-          <div className="signal-bars">
-            <i style={{ height: 42 }} />
-            <i style={{ height: 78 }} />
-            <i style={{ height: 112 }} />
-            <i style={{ height: 136 }} />
+          <div className="receiver-params">
+            <span>BAND:A CH:F-1</span>
+            <span>FREQ:5800 MHz</span>
+            <span>NOISE FLOOR -92dB</span>
           </div>
-          <div className="telemetry">
-            <span>PILOTS ONLINE      24</span>
-            <span className="accent">AIRFIELD STATUS    OPEN</span>
-            <span>BATTERY BENCH      READY</span>
-            <span className="red">RACE MODE          STANDBY</span>
+          <div className="carrier-field">
+            <svg className="receiver-wave" width="455" height="116" viewBox="0 0 455 116" role="img" aria-label="接收机载波锁定波形">
+              <path d="M4 58 H54 C66 58 66 28 80 28 C96 28 96 88 112 88 C128 88 128 42 144 42 C160 42 160 58 178 58 H214 C229 58 229 16 246 16 C264 16 264 100 282 100 C300 100 300 48 318 48 C336 48 336 58 354 58 H451" />
+            </svg>
+            <i className="lock-point" />
           </div>
-          <div className="scope">
-            <div className="scope-ring" />
-            <div className="scope-ray" />
-            <div className="scope-dot" />
+          <div className="rssi-readout">
+            <strong>91</strong>
+            <span>RSSI</span>
+            <em>RSSI / LOCKED</em>
+            <small>latency 18ms · hdop 0.7</small>
+          </div>
+          <div className="osd-strip">
+            <span>ARM: READY</span>
+            <span>SAT 18</span>
+            <span>VTX 25MW</span>
             <span>HOME VECTOR +12°</span>
+            <span>MUMU FIELD ONLINE</span>
           </div>
         </div>
       </Stage>

@@ -52,6 +52,10 @@ main {
   scroll-snap-stop: always;
 }
 
+.screen-signal {
+  background: #0a0a0a;
+}
+
 .stage {
   position: absolute;
   left: 50%;
@@ -244,12 +248,12 @@ main {
 }
 
 .scan-grid {
-  opacity: 0.55;
+  opacity: 0.42;
   background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    linear-gradient(to right, rgba(34, 34, 34, 0.82) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 34, 34, 0.82) 1px, transparent 1px);
   background-size: 240px 134px;
-  border: 1px solid rgba(34, 34, 34, 0.8);
+  border: 1px solid rgba(34, 34, 34, 0.42);
 }
 
 .scan-line {
@@ -269,15 +273,17 @@ main {
 
 .top-status span:first-child {
   color: var(--accent);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 1.8px;
+  opacity: 0.86;
 }
 
 .top-status span:last-child {
   color: var(--text-muted);
   font-size: 12px;
   letter-spacing: 1.2px;
+  opacity: 0.8;
 }
 
 .brand-intro {
@@ -292,7 +298,7 @@ main {
   width: 132px;
   height: 130px;
   object-fit: contain;
-  filter: drop-shadow(0 0 24px rgba(0, 255, 170, 0.48));
+  filter: drop-shadow(0 0 20px rgba(0, 255, 170, 0.36));
 }
 
 .brand-intro h1,
@@ -333,6 +339,7 @@ main {
   justify-content: center;
   border-radius: 4px;
   padding: 13px 21px;
+  font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 700;
   transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
@@ -349,12 +356,11 @@ main {
 }
 
 .btn.secondary {
-  border: 1px solid var(--border);
+  border: 1px solid rgba(0, 255, 170, 0.18);
   background: rgba(10, 10, 10, 0.55);
-  color: var(--text-main);
+  color: rgba(224, 224, 224, 0.82);
 }
 
-.console,
 .note-card,
 .lever-card {
   border: 1px solid var(--border);
@@ -362,11 +368,7 @@ main {
   background: var(--panel);
 }
 
-.console {
-  box-shadow: 0 18px 34px rgba(0, 255, 170, 0.13);
-}
-
-.console::after,
+.receiver-console::after,
 .media-panel::after,
 .pilot-photo::after {
   content: "";
@@ -379,13 +381,34 @@ main {
   opacity: 0.38;
 }
 
-.console-header {
+.receiver-console {
+  position: absolute;
+  overflow: hidden;
+  border: 1px solid rgba(0, 255, 170, 0.2);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(0, 255, 170, 0.035), transparent 34%),
+    rgba(13, 13, 13, 0.8);
+  box-shadow: 0 0 30px rgba(0, 255, 170, 0.12);
+  font-family: var(--font-mono);
+}
+
+.receiver-console::before {
+  content: "";
+  position: absolute;
+  inset: 58px 24px 48px;
+  border-top: 1px solid rgba(0, 255, 170, 0.1);
+  border-bottom: 1px solid rgba(0, 255, 170, 0.08);
+  pointer-events: none;
+}
+
+.receiver-header {
   position: absolute;
   left: 24px;
-  top: 22px;
+  top: 18px;
+  z-index: 2;
   display: flex;
   width: 972px;
-  height: 36px;
   align-items: center;
   justify-content: space-between;
   color: var(--osd);
@@ -394,60 +417,136 @@ main {
   letter-spacing: 1.4px;
 }
 
-.console-header span:last-child {
+.receiver-header span:last-child {
   color: var(--accent);
   font-size: 12px;
+  opacity: 0.86;
 }
 
-.signal-bars {
+.receiver-params {
   position: absolute;
   left: 36px;
   top: 92px;
+  z-index: 2;
   display: flex;
-  width: 300px;
-  height: 150px;
-  align-items: flex-end;
+  flex-direction: column;
   gap: 12px;
+  color: var(--text-main);
+  font-size: 14px;
+  letter-spacing: 0.6px;
 }
 
-.signal-bars i {
-  display: block;
-  flex: 1;
-  border-radius: 4px;
-  background: var(--accent);
-  box-shadow: 0 0 18px rgba(0, 255, 170, 0.24);
-  animation: bar-breathe 2.8s ease-in-out infinite;
+.receiver-params span:nth-child(2) {
+  color: var(--accent);
 }
 
-.signal-bars i:nth-child(1) {
-  opacity: 0.38;
+.carrier-field {
+  position: absolute;
+  left: 302px;
+  top: 78px;
+  z-index: 2;
+  width: 470px;
+  height: 128px;
 }
 
-.signal-bars i:nth-child(2) {
-  opacity: 0.58;
-  animation-delay: 0.2s;
+.receiver-wave {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  overflow: visible;
 }
 
-.signal-bars i:nth-child(3) {
-  animation-delay: 0.4s;
+.receiver-wave path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 9px rgba(0, 255, 170, 0.58));
+  opacity: 0.92;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: carrier-lock 3.2s ease-in-out infinite;
 }
 
-.signal-bars i:nth-child(4) {
-  animation-delay: 0.6s;
-}
-
-.telemetry {
+.lock-point {
   position: absolute;
   left: 390px;
-  top: 88px;
-  display: flex;
-  width: 260px;
-  height: 160px;
-  flex-direction: column;
-  gap: 16px;
-  color: var(--text-main);
+  top: 53px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(0, 255, 170, 0.72);
+  animation: lock-pulse 2.6s ease-in-out infinite;
+}
+
+.rssi-readout {
+  position: absolute;
+  right: 40px;
+  top: 76px;
+  z-index: 2;
+  display: grid;
+  width: 170px;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: end;
   font-family: var(--font-mono);
-  font-size: 14px;
+}
+
+.rssi-readout strong {
+  color: var(--accent);
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 0.9;
+  text-shadow: 0 0 18px rgba(0, 255, 170, 0.28);
+}
+
+.rssi-readout > span {
+  padding-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  letter-spacing: 1.6px;
+}
+
+.rssi-readout em,
+.rssi-readout small {
+  grid-column: 1 / -1;
+  font-style: normal;
+}
+
+.rssi-readout em {
+  margin-top: 10px;
+  color: var(--osd);
+  font-size: 13px;
+  letter-spacing: 1.2px;
+}
+
+.rssi-readout small {
+  margin-top: 7px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.osd-strip {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(0, 255, 170, 0.14);
+  padding-top: 14px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.9px;
+}
+
+.osd-strip span:first-child,
+.osd-strip span:last-child {
+  color: var(--accent);
 }
 
 .accent {
@@ -456,64 +555,6 @@ main {
 
 .red {
   color: var(--red) !important;
-}
-
-.scope {
-  position: absolute;
-  left: 715px;
-  top: 78px;
-  width: 220px;
-  height: 178px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: #080808;
-}
-
-.scope-ring {
-  position: absolute;
-  left: 45px;
-  top: 24px;
-  width: 130px;
-  height: 130px;
-  border: 1px solid var(--grid);
-  border-radius: 50%;
-  background:
-    linear-gradient(transparent 49%, var(--grid) 50%, transparent 51%),
-    linear-gradient(90deg, transparent 49%, var(--grid) 50%, transparent 51%),
-    rgba(0, 255, 170, 0.06);
-}
-
-.scope-dot {
-  position: absolute;
-  left: 105px;
-  top: 84px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 18px var(--accent);
-}
-
-.scope-ray {
-  position: absolute;
-  left: 111px;
-  top: 90px;
-  width: 58px;
-  height: 2px;
-  background: var(--accent);
-  transform: rotate(-32deg);
-  transform-origin: left center;
-  animation: ray-sweep 3.5s ease-in-out infinite;
-}
-
-.scope span {
-  position: absolute;
-  left: 20px;
-  top: 146px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 1.1px;
 }
 
 .centered-copy {
@@ -1080,6 +1121,32 @@ main {
 
   to {
     transform: translateX(1240px);
+  }
+}
+
+@keyframes carrier-lock {
+  0% {
+    stroke-dashoffset: 520;
+    opacity: 0.52;
+  }
+
+  38%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.92;
+  }
+}
+
+@keyframes lock-pulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
   }
 }
 
